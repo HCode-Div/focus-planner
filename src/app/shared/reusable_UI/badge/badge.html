@@ -1,0 +1,7 @@
+<div [class]="finalStyle()">
+  @if (badgeConfig().type === 'category') {
+    <div [class]="`w-1.5 h-1.5 rounded-full ${circleColor()}`"></div>
+  }
+
+  <span>{{ badgeLabel() }}</span>
+</div>

@@ -1,0 +1,23 @@
+<label class="inline-flex items-center">
+  <input
+    type="checkbox"
+    role="switch"
+    class="peer sr-only"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [attr.aria-label]="label()"
+    (change)="checked.set($any($event.target).checked)"
+  />
+
+  <span
+    class="relative inline-block shrink-0 rounded-full bg-surface-3 transition-colors duration-300 after:content-[''] after:absolute after:inset-s-0.5 after:top-0.5 after:rounded-full after:bg-surface after:transition-transform after:duration-300 peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+    [class.w-8]="size() === 'sm'"
+    [class.h-4]="size() === 'sm'"
+    [class.w-10]="size() === 'md'"
+    [class.h-5]="size() === 'md'"
+    [class.after:size-3]="size() === 'sm'"
+    [class.after:size-4]="size() === 'md'"
+    [class.peer-checked:after:translate-x-4]="size() === 'sm'"
+    [class.peer-checked:after:translate-x-5]="size() === 'md'"
+  ></span>
+</label>

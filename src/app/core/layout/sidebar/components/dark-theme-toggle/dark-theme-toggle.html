@@ -1,0 +1,8 @@
+<div class="flex justify-between items-center p-2 rounded-xl bg-surface-2">
+  <div class="flex items-center gap-1">
+    <lucide-icon [img]="icon()" size="18" />
+    <span>{{ title() }}</span>
+  </div>
+
+  <app-toggle (checkedChange)="toggleMode($event)" [checked]="isDark()" [label]="''" />
+</div>

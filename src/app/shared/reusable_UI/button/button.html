@@ -1,0 +1,9 @@
+<button [type]="buttonType()" [disabled]="buttonDisableStatue()" [class]="selectedStyle">
+  @if (buttonIcon()) {
+    <lucide-angular [img]="buttonIcon()" size="20" />
+  }
+
+  {{ buttonLabel() }}
+</button>
+
+<div class=""></div>

@@ -1,3 +1,416 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Focus Planner - Tailwind CSS v4 design tokens
+   Source: Figma "To-Do List" > Today View (Dark Mode)
+   Location: src/styles.css
+   ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 @import 'tailwindcss';
+
+/* `dark:` variant follows the data-theme attribute instead of the OS setting */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* --------------------------------------------------------------------------
+   1. Theme values (these are the ones that switch between dark and light)
+   Dark is the default and comes from Figma. Light is DERIVED (not in Figma).
+   Toggle with: document.documentElement.dataset['theme'] = 'light' | 'dark'
+   -------------------------------------------------------------------------- */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --c-app: #f9fafb;
+  --c-surface: #ffffff;
+  --c-surface-2: #f3f4f6;
+  --c-surface-3: #e5e7eb;
+  --c-line: #e5e7eb;
+
+  /* Text */
+  --c-fg: #111827;
+  --c-muted: #4b5563;
+  --c-checkbox: #9ca3af;
+
+  /* =================== */
+  /* ===== Buttons ===== */
+  /* =================== */
+
+  /* Primary */
+  --c-primary: #4f46e5;
+  --c-primary-pressed: #312e81;
+  --c-on-primary: #ffffff;
+
+  /* Disabled primary */
+  --c-primary-disable: #e5e7eb;
+  --c-on-primary-disable: #4b5563;
+
+  /* ============================ */
+
+  /* Tonal */
+
+  --c-tonal: #eef2ff;
+  --c-tonal-pressed: rgba(79, 70, 229, 0.2);
+  --c-on-tonal: #312e81;
+
+  /* Disable tonal */
+  --c-tonal-disable: #e5e7eb;
+  --c-on-tonal-disable: #4b5563;
+
+  /* ============================ */
+
+  /* Ghost */
+  --c-ghost: transparent;
+  --c-on-ghost: #111827;
+  --c-ghost-hover: #f3f4f6;
+  --c-ghost-pressed: #e5e7eb;
+
+  /* Disabled ghost */
+  --c-ghost-disabled: transparent;
+  --c-ghost-on-disabled: #4b5563;
+
+  /* ============================ */
+
+  /* Danger */
+  --c-danger: #dc2626;
+  --c-on-danger: #fff;
+  --c-danger-pressed: #991b1b;
+
+  /* Disabled */
+  --c-danger-disable: #fee2e2;
+  --c-on-dangre-disable: #991b1b;
+
+  /* =================== */
+  /* ===== ======= ===== */
+  /* =================== */
+
+  /* Category: Work */
+  --c-work-dot: #2563eb;
+  --c-work: #dbeafe;
+  --c-work-fg: #1e3a8a;
+
+  /* Category: Study */
+  --c-study-dot: #7c3aed;
+  --c-study: #ede9fe;
+  --c-study-fg: #4c1d95;
+
+  /* Category: Personal */
+  --c-personal-dot: #16a34a;
+  --c-personal: #dcfce7;
+  --c-personal-fg: #14532d;
+
+  /* Priority */
+  --c-high: #fee2e2;
+  --c-high-fg: #7f1d1d;
+  --c-medium: #ffedd5;
+  --c-medium-fg: #7c2d12;
+  --c-low: #e2e8f0;
+  --c-low-fg: #1e293b;
+
+  /* Overdue */
+  --c-overdue-row: rgba(254, 226, 226, 0.7);
+  --c-overdue-checkbox: #dc2626;
+
+  /* Top 3 focus card gradient border */
+  --c-focus-gradient: linear-gradient(
+    141deg,
+    rgba(79, 70, 229, 0.45) 0%,
+    #e1e5ee 50%,
+    rgba(79, 70, 229, 0.15) 100%
+  );
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --c-app: #0f1117;
+  --c-surface: #161922;
+  --c-surface-2: #1c202b;
+  --c-surface-3: #232836;
+  --c-line: #2a2f3d;
+
+  /* Text */
+  --c-fg: #f3f4f6;
+  --c-muted: #9ca3af;
+  --c-checkbox: #6b7280;
+
+  /* =================== */
+  /* ===== Buttons ===== */
+  /* =================== */
+
+  /* Primary */
+  --c-primary: #818cf8;
+  --c-primary-preesed: #818cf8;
+  --c-on-primary: #e0e7ff;
+
+  /* Disabled primary */
+  --c-primary-disable: #9ca3af;
+  --c-on-primary-disable: #232836;
+
+  /* ============================ */
+
+  /* Tonal */
+
+  --c-tonal: #312e81;
+  --c-tonal-pressed: #4f46e5;
+  --c-on-tonal: #e0e7ff;
+
+  /* Disable tonal */
+  --c-primary-disable: #9ca3af;
+  --c-on-primary-disable: #232836;
+
+  /* ============================ */
+
+  /* Ghost */
+  --c-ghost: transparent;
+  --c-on-ghost: #fff;
+  --c-ghost-hover: #1c202b;
+  --c-ghost-pressed: #232836;
+
+  /* Disabled ghost */
+  --c-ghost-disabled: transparent;
+  --c-ghost-on-disabled: #9ca3af;
+
+  /* ============================ */
+
+  /* Danger */
+  --c-danger: #fca5a5;
+  --c-on-danger: #7f1d1d;
+  --c-danger-pressed: #fee2e2;
+
+  /* Disabled */
+  --c-danger-disable: #7f1d1d;
+  --c-on-dangre-disable: #fee2e2;
+
+  /* =================== */
+  /* ===== ======= ===== */
+  /* =================== */
+
+  /* Category: Work */
+  --c-work-dot: #93c5fd;
+  --c-work: #1e3a8a;
+  --c-work-fg: #dbeafe;
+
+  /* Category: Study */
+  --c-study-dot: #c4b5fd;
+  --c-study: #4c1d95;
+  --c-study-fg: #ede9fe;
+
+  /* Category: Personal */
+  --c-personal-dot: #86efac;
+  --c-personal: #14532d;
+  --c-personal-fg: #dcfce7;
+
+  /* Priority */
+  --c-high: #7f1d1d;
+  --c-high-fg: #fee2e2;
+  --c-medium: #7c2d12;
+  --c-medium-fg: #ffedd5;
+  --c-low: #1e293b;
+  --c-low-fg: #e2e8f0;
+
+  /* Overdue */
+  --c-overdue-row: rgba(127, 29, 29, 0.25);
+  --c-overdue-checkbox: #fca5a5;
+
+  /* Top 3 focus card gradient border */
+  --c-focus-gradient: linear-gradient(
+    141deg,
+    rgba(129, 140, 248, 0.45) 0%,
+    #2a2f3d 50%,
+    rgba(129, 140, 248, 0.15) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. Tailwind theme (generates the utility classes)
+   `inline` makes utilities read the --c-* variables above at runtime,
+   so bg-surface etc. switch automatically with data-theme.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* Colors -> bg-app, bg-surface, text-fg, text-muted, border-line, ... */
+  --color-app: var(--c-app);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-surface-4: var(--c-surface-4);
+  --color-line: var(--c-line);
+
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-checkbox: var(--c-checkbox);
+
+  /* ======= */
+  /* Buttons */
+  /* ======= */
+
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-pressed: var(--c-primary-pressed);
+
+  --color-primary-disable: var(--c-primary-disable);
+  --color-on-primary-disable: var(--c-on-primary-disable);
+
+  /* ======= */
+
+  --color-tonal: var(--c-tonal);
+  --color-on-tonal: var(--c-on-tonal);
+  --color-tonal-pressed: var(--c-tonal-pressed);
+
+  --color-tonal-disable: var(--c-tonal-disable);
+  --color-on-tonal-disable: var(--c-on-tonal-disable);
+
+  /* ======= */
+
+  --color-ghost: var(--c-ghost);
+  --color-on-ghost: var(--c-on-ghost);
+  --color-ghost-pressed: var(--c-ghost-pressed);
+  --color-ghost-hover: var(--c-ghost-hover);
+
+  --color-ghost-disable: var(--c-ghost-disable);
+  --color-on-ghost-disable: var(--c-on-ghost-disable);
+
+  /* ======= */
+
+  --color-danger: var(--c-danger);
+  --color-on-danger: var(--c-on-danger);
+  --color-danger-pressed: var(--c-danger-pressed);
+
+  --color-danger-disable: var(--c-danger-disable);
+  --color-on-danger-disable: var(--c-on-danger-disable);
+
+  /* ======= */
+  /* ======= */
+  /* ======= */
+
+  --color-work: var(--c-work);
+  --color-work-fg: var(--c-work-fg);
+  --color-work-dot: var(--c-work-dot);
+  --color-study: var(--c-study);
+  --color-study-fg: var(--c-study-fg);
+  --color-study-dot: var(--c-study-dot);
+  --color-personal: var(--c-personal);
+  --color-personal-fg: var(--c-personal-fg);
+  --color-personal-dot: var(--c-personal-dot);
+
+  --color-high: var(--c-high);
+  --color-high-fg: var(--c-high-fg);
+  --color-medium: var(--c-medium);
+  --color-medium-fg: var(--c-medium-fg);
+  --color-low: var(--c-low);
+  --color-low-fg: var(--c-low-fg);
+
+  --color-overdue-row: var(--c-overdue-row);
+  --color-overdue-checkbox: var(--c-overdue-checkbox);
+}
+
+@theme {
+  /* Font -> font-sans */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type scale -> text-h1, text-h2, text-h3, text-body, text-label, text-caption */
+  --text-h1: 28px;
+  --text-h1--line-height: 36px;
+  --text-h1--letter-spacing: -0.5px;
+  --text-h1--font-weight: 600;
+
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h2--letter-spacing: -0.25px;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-h3--letter-spacing: -0.15px;
+  --text-h3--font-weight: 600;
+
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body--font-weight: 400;
+
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 500;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0.1px;
+  --text-caption--font-weight: 500;
+
+  /* Radius -> rounded-sm (6px), rounded-md (8px), rounded-lg (12px), rounded-full */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows -> shadow-card, shadow-drop, shadow-snackbar */
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-drop: 0 1px 1px rgba(0, 0, 0, 0.05);
+  --shadow-snackbar: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* Layout -> w-sidebar, h-header, max-w-content */
+  --spacing-sidebar: 240px;
+  --spacing-header: 64px;
+  --container-content: 1024px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  body {
+    @apply bg-app text-fg font-sans text-body antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Custom utilities and small components
+   -------------------------------------------------------------------------- */
+
+/* Top 3 focus card: gradient border. Use as: class="bg-focus-border p-[1.5px] rounded-lg" */
+@utility bg-focus-border {
+  background-image: var(--c-focus-gradient);
+}
+
+@layer components {
+  /* Pill badge: <span class="badge badge-work"> */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-caption whitespace-nowrap;
+  }
+  .badge-work {
+    @apply bg-work text-work-fg;
+  }
+  .badge-study {
+    @apply bg-study text-study-fg;
+  }
+  .badge-personal {
+    @apply bg-personal text-personal-fg;
+  }
+  .badge-high {
+    @apply bg-high text-high-fg;
+  }
+  .badge-medium {
+    @apply bg-medium text-medium-fg;
+  }
+  .badge-low {
+    @apply bg-low text-low-fg;
+  }
+
+  /* Small colored dot: <span class="dot dot-work"> */
+  .dot {
+    @apply inline-block size-1.5 rounded-full;
+  }
+  .dot-work {
+    @apply bg-work-dot;
+  }
+  .dot-study {
+    @apply bg-study-dot;
+  }
+  .dot-personal {
+    @apply bg-personal-dot;
+  }
+}

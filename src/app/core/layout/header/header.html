@@ -1,0 +1,33 @@
+<header class="bg-surface w-full p-4 border-b border-line shadow flex justify-between items-center">
+  <!-- Search Bar Medium Screen -->
+
+  <div class="logo_side md:hidden flex items-center gap-2">
+    <div class="rounded-xl bg-primary text-on-primary p-2">
+      <lucide-angular [img]="icons.CircleCheck" size="24" />
+    </div>
+    <p class="text-xl font-bold">Focus Planner</p>
+  </div>
+
+  <div class="hidden md:block md:w-[50%] lg:w-[40%] relative">
+    <div class="inset-s-4 absolute top-1/2 -translate-1/2 text-muted">
+      <lucide-angular [img]="icons.Search" size="18" />
+    </div>
+    <input
+      type="text"
+      class="bg-surface-2 ps-7 p-3 w-full rounded-lg focus:outline-primary border border-line"
+      placeholder="Search tasks, tags, or dates..."
+    />
+  </div>
+
+  <!-- Button -->
+
+  <div class="flex items-center gap-4">
+    <!-- Button To Change Mode -->
+
+    <app-button [buttonLabel]="'Add Task'" [buttonIcon]="icons.Plus" [buttonSize]="'medium'" />
+
+    <button class="block md:hidden p-2 rounded-full" [class]="modeBgColor()" (click)="test()">
+      <lucide-angular [img]="toggleIcon()" />
+    </button>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+<label class="inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    class="peer sr-only"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [attr.aria-label]="label()"
+    (change)="onChange($event)"
+  />
+
+  <span
+    class="relative flex shrink-0 items-center justify-center rounded-1.5 border border-checkbox bg-surface transition-colors duration-200 peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+    [class.size-4]="size() === 'sm'"
+    [class.size-5]="size() === 'md'"
+    [class.border-overdue-checkbox]="tone() === 'overdue'"
+  >
+    @if (checked()) {
+      <svg class="size-3.5 text-on-primary" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3 8L6.5 11.5L13 4.5"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    }
+  </span>
+</label>

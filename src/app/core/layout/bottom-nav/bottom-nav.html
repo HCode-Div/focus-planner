@@ -1,0 +1,14 @@
+<nav
+  class="bg-surface p-2 md:hidden flex justify-center items-center border-t border-line drop-shadow"
+>
+  <ul class="flex justify-center items-center gap-15">
+    @for (link of navLinks; track $index) {
+      <li>
+        <a class="flex flex-col justify-center items-center cursor-pointer hover:text-primary">
+          <lucide-angular [img]="link.linkIcon" />
+          <span class="">{{ link.linkTitle }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
