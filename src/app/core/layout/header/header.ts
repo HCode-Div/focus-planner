@@ -20,11 +20,11 @@ export class Header {
 
   private readonly _themeService = inject(ThemeService);
 
-  isDarkMode = signal(this._themeService.isDark());
-  toggleIcon = computed(() => (this._themeService.isDark() ? Sun : Moon));
-  modeBgColor = computed(() => (this._themeService.isDark() ? 'bg-primary' : 'bg-surface-3'));
+  isDarkMode = this._themeService.isDark;
+  toggleIcon = computed(() => (this.isDarkMode() ? Sun : Moon));
+  modeBgColor = computed(() => (this.isDarkMode() ? 'bg-primary' : 'bg-surface-3'));
 
-  test() {
+  changeTheme() {
     this._themeService.setDarkMode(this.isDarkMode());
     this.isDarkMode.update((v) => !v);
   }

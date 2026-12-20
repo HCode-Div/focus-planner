@@ -1,0 +1,39 @@
+<div class="bg-surface border border-line py-3 px-4 flex justify-between items-center bir">
+  <div class="flex items-center gap-3.5">
+    <!-- Check box -->
+    <app-checkbox (checkedChange)="checkComplete($event)" />
+
+    <!-- Task Name -->
+
+    <p [class.line-through]="isCompelete()" [class.text-muted]="isCompelete()">
+      {{ taskDescription() }}
+    </p>
+
+    <!-- Top 3 badge -->
+    @if (isTop3()) {
+      <app-badge
+        class="hidden lg:block"
+        [badgeLabel]="'Top 3'"
+        [badgeConfig]="{ type: 'top3', classification: 'top3' }"
+      ></app-badge>
+    }
+  </div>
+
+  <div class="flex items-center gap-2">
+    <!-- Category badge -->
+    <app-badge
+      [badgeLabel]="taskCategory()"
+      [badgeConfig]="{ type: 'category', classification: 'work' }"
+    ></app-badge>
+
+    <!-- priority badge -->
+    <app-badge
+      [badgeLabel]="taskPriority()"
+      [badgeConfig]="{ type: 'priority', classification: 'high' }"
+    ></app-badge>
+
+    <!-- Date -->
+
+    <p class="text-caption text-muted hidden lg:block">{{ taskDate() }}</p>
+  </div>
+</div>

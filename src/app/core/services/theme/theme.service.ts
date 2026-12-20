@@ -1,12 +1,12 @@
-import { DOCUMENT, inject, Service, signal } from '@angular/core';
+import { DOCUMENT, inject, Service, signal, WritableSignal } from '@angular/core';
 
 @Service()
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly key = 'data-theme';
 
-  private readonly _isDark = signal(false);
-  readonly isDark = this._isDark.asReadonly();
+  private readonly _isDark: WritableSignal<boolean> = signal(false);
+  readonly isDark = this._isDark;
 
   constructor() {
     this.apply(this.readSaved());

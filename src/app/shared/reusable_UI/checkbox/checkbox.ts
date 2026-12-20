@@ -17,7 +17,7 @@ export class Checkbox {
 
   tone = input<CheckboxTone>('default');
 
-  label = input.required<string>();
+  label = input<string>();
 
   onChange(event: Event): void {
     const target = event.target as HTMLInputElement;

@@ -29,12 +29,4 @@ export class Sidebar {
       tasks: 0,
     },
   ];
-
-  ngOnInit() {
-    const ele = {
-      personal: 4,
-      study: 10,
-      work: 40,
-    };
-  }
 }

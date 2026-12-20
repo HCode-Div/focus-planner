@@ -26,7 +26,11 @@
 
     <app-button [buttonLabel]="'Add Task'" [buttonIcon]="icons.Plus" [buttonSize]="'medium'" />
 
-    <button class="block md:hidden p-2 rounded-full" [class]="modeBgColor()" (click)="test()">
+    <button
+      class="block md:hidden p-2 rounded-full"
+      [class]="modeBgColor()"
+      /* (click)="changeTheme()" */
+    >
       <lucide-angular [img]="toggleIcon()" />
     </button>
   </div>

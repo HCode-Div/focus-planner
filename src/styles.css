@@ -66,8 +66,8 @@
   --c-ghost-pressed: #e5e7eb;
 
   /* Disabled ghost */
-  --c-ghost-disabled: transparent;
-  --c-ghost-on-disabled: #4b5563;
+  --c-ghost-disable: transparent;
+  --c-ghost-on-disable: #4b5563;
 
   /* ============================ */
 
@@ -78,7 +78,7 @@
 
   /* Disabled */
   --c-danger-disable: #fee2e2;
-  --c-on-dangre-disable: #991b1b;
+  --c-on-danger-disable: #991b1b;
 
   /* =================== */
   /* ===== ======= ===== */
@@ -141,7 +141,7 @@
 
   /* Primary */
   --c-primary: #818cf8;
-  --c-primary-preesed: #818cf8;
+  --c-primary-pressed: #818cf8;
   --c-on-primary: #e0e7ff;
 
   /* Disabled primary */
@@ -157,8 +157,8 @@
   --c-on-tonal: #e0e7ff;
 
   /* Disable tonal */
-  --c-primary-disable: #9ca3af;
-  --c-on-primary-disable: #232836;
+  --c-tonal-disable: #9ca3af;
+  --c-on-tonal-disable: #232836;
 
   /* ============================ */
 
@@ -169,8 +169,8 @@
   --c-ghost-pressed: #232836;
 
   /* Disabled ghost */
-  --c-ghost-disabled: transparent;
-  --c-ghost-on-disabled: #9ca3af;
+  --c-ghost-disable: transparent;
+  --c-ghost-on-disable: #9ca3af;
 
   /* ============================ */
 
@@ -181,7 +181,7 @@
 
   /* Disabled */
   --c-danger-disable: #7f1d1d;
-  --c-on-dangre-disable: #fee2e2;
+  --c-on-danger-disable: #fee2e2;
 
   /* =================== */
   /* ===== ======= ===== */
@@ -234,7 +234,6 @@
   --color-surface: var(--c-surface);
   --color-surface-2: var(--c-surface-2);
   --color-surface-3: var(--c-surface-3);
-  --color-surface-4: var(--c-surface-4);
   --color-line: var(--c-line);
 
   --color-fg: var(--c-fg);

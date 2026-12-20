@@ -17,9 +17,13 @@ type BadgeConfig =
   | {
       type: 'overdue';
       classification: 'overdue';
+    }
+  | {
+      type: 'top3';
+      classification: 'top3';
     };
 
-const circleColors: Record<CategoryType | PriorityType | 'overdue', string> = {
+const circleColors: Record<CategoryType | PriorityType | 'overdue' | 'top3', string> = {
   personal: 'bg-personal-fg',
   work: 'bg-work-fg',
   study: 'bg-study-fg',
@@ -27,6 +31,7 @@ const circleColors: Record<CategoryType | PriorityType | 'overdue', string> = {
   medium: 'bg-medium-fg',
   low: 'bg-low-fg',
   overdue: '',
+  top3: '',
 };
 
 const badgeStyles = {
@@ -37,6 +42,7 @@ const badgeStyles = {
   medium: 'bg-medium text-medium-fg',
   low: 'bg-low text-low-fg',
   overdue: 'bg-overdue-row text-overdue-checkbox border border-overdue-checkbox',
+  top3: 'bg-tonal text-primary-pressed',
 };
 
 @Component({

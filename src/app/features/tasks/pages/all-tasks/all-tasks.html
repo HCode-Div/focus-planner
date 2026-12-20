@@ -1,0 +1,65 @@
+<section>
+  <div
+    class="w-full flex gap-y-2.5 flex-col md:flex-row md:items-center md:justify-between md:gap-0"
+  >
+    <app-page-title
+      [title]="'All Tasks'"
+      [subTitle]="'6 active · 2 completed across all categories'"
+    />
+    <app-taplist (currentCategory)="filterCategory($event)"></app-taplist>
+  </div>
+
+  <!-- Over Due Tasks -->
+
+  @if (true) {
+    <div class="mt-4">
+      <h3 class="font-semibold text-h3 mb-3">Overdue</h3>
+
+      <div class="today-tasks-container border border-line shadow rounded-xl overflow-hidden">
+        <app-task-row
+          [taskCategory]="'work'"
+          [taskDescription]="'hello world'"
+          [taskPriority]="'High'"
+          [taskDeadline]="'12 Dec 2026'"
+          [isTop3]="true"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- Today Tasks -->
+
+  <div class="mt-4">
+    <h3 class="font-semibold text-h3 mb-3">Today</h3>
+
+    <div class="today-tasks-container border border-line shadow rounded-xl overflow-hidden">
+      <app-task-row
+        [taskCategory]="'work'"
+        [taskDescription]="'hello world'"
+        [taskPriority]="'High'"
+        [taskDeadline]="'12 Dec 2026'"
+        [isTop3]="true"
+      />
+    </div>
+  </div>
+
+  <!-- Upcoming Tasks -->
+
+  <div class="mt-6">
+    <h3 class="font-semibold text-h3 mb-3">Upcoming</h3>
+
+    <div class="today-tasks-container border border-line shadow rounded-xl overflow-hidden">
+      @for (item of [1, 2, 3, 4]; track $index) {
+        <app-task-row
+          [taskCategory]="'work'"
+          [taskDescription]="'hello world'"
+          [taskPriority]="'High'"
+          [taskDeadline]="'12 Dec 2026'"
+          [isTop3]="true"
+        />
+      } @empty {
+        <p class="text-5xl">Not Tasks Yet</p>
+      }
+    </div>
+  </div>
+</section>

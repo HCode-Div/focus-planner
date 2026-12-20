@@ -35,8 +35,6 @@ const buttonSize = {
   templateUrl: './button.html',
 })
 export class Button {
-  testIcon = User;
-
   buttonLabel = input<string>('');
   buttonType = input<buttonType>('button');
   buttonDisableStatue = input<boolean>(false);

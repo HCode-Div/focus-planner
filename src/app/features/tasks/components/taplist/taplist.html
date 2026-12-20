@@ -1,0 +1,12 @@
+<ul class="flex gap-4 list-none">
+  @for (category of list; track $index) {
+    <li
+      (click)="changeCategory(category, $index)"
+      [class.bg-primary!]="activeIndex() === $index"
+      [class.text-on-primary]="activeIndex() === $index"
+      class="px-3 py-1 text-sm rounded-full cursor-pointer bg-surface-2 border border-line transition-all hover:bg-primary hover:text-on-primary"
+    >
+      {{ category }}
+    </li>
+  }
+</ul>

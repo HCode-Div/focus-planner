@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ProgressBar } from './progress-bar';
+import { AllTasks } from './all-tasks';
 
-describe('ProgressBar', () => {
-  let component: ProgressBar;
-  let fixture: ComponentFixture<ProgressBar>;
+describe('AllTasks', () => {
+  let component: AllTasks;
+  let fixture: ComponentFixture<AllTasks>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProgressBar],
+      imports: [AllTasks],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ProgressBar);
+    fixture = TestBed.createComponent(AllTasks);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
