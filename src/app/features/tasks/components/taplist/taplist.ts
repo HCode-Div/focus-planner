@@ -1,4 +1,5 @@
 import { Component, output, signal } from '@angular/core';
+import { CategoryType, FilterionType } from '../../models/task.model';
 
 @Component({
   imports: [],
@@ -7,12 +8,12 @@ import { Component, output, signal } from '@angular/core';
   templateUrl: './taplist.html',
 })
 export class Taplist {
-  list = ['All', 'Study', 'Work', 'Personal'];
+  list: FilterionType[] = ['All', 'Study', 'Work', 'Personal'];
 
   activeIndex = signal(0);
-  currentCategory = output<string>();
+  currentCategory = output<FilterionType>();
 
-  changeCategory(category: string, index: number) {
+  changeCategory(category: FilterionType, index: number) {
     this.activeIndex.set(index);
     this.currentCategory.emit(category);
   }

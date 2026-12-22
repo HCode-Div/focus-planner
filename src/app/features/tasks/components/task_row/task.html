@@ -1,4 +1,15 @@
-<div class="bg-surface border border-line py-3 px-4 flex justify-between items-center bir">
+<div
+  [ngClass]="{
+    'bg-overdue-row': isOverdueTask(),
+    'border-overdue-checkbox': isOverdueTask(),
+    'text-danger!': isOverdueTask(),
+    'bg-surface': !isOverdueTask(),
+    'border-line': !isOverdueTask(),
+    'border-b': !isLast(),
+    'border-b-0': isLast(),
+  }"
+  class="py-3 px-4 flex justify-between items-center"
+>
   <div class="flex items-center gap-3.5">
     <!-- Check box -->
     <app-checkbox (checkedChange)="checkComplete($event)" />
@@ -6,7 +17,7 @@
     <!-- Task Name -->
 
     <p [class.line-through]="isCompelete()" [class.text-muted]="isCompelete()">
-      {{ taskDescription() }}
+      {{ taskTitle() }}
     </p>
 
     <!-- Top 3 badge -->
@@ -23,17 +34,17 @@
     <!-- Category badge -->
     <app-badge
       [badgeLabel]="taskCategory()"
-      [badgeConfig]="{ type: 'category', classification: 'work' }"
+      [badgeConfig]="{ type: 'category', classification: taskCategory() }"
     ></app-badge>
 
     <!-- priority badge -->
     <app-badge
       [badgeLabel]="taskPriority()"
-      [badgeConfig]="{ type: 'priority', classification: 'high' }"
+      [badgeConfig]="{ type: 'priority', classification: taskPriority() }"
     ></app-badge>
 
     <!-- Date -->
 
-    <p class="text-caption text-muted hidden lg:block">{{ taskDate() }}</p>
+    <p class="text-caption hidden lg:block">{{ taskDate() }}</p>
   </div>
 </div>

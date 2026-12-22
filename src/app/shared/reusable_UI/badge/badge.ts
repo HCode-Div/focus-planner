@@ -1,9 +1,7 @@
 import { Component, computed, input, signal } from '@angular/core';
+import { CategoryType, PriorityType } from '../../../features/tasks/models/task.model';
 
 // Category
-type CategoryType = 'personal' | 'work' | 'study';
-// Priority
-type PriorityType = 'high' | 'medium' | 'low';
 
 type BadgeConfig =
   | {

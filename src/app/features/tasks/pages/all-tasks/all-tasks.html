@@ -4,62 +4,81 @@
   >
     <app-page-title
       [title]="'All Tasks'"
-      [subTitle]="'6 active · 2 completed across all categories'"
+      [subTitle]="`${tasksRate().active} active · ${tasksRate().compelete} completed across all categories`"
     />
     <app-taplist (currentCategory)="filterCategory($event)"></app-taplist>
   </div>
 
   <!-- Over Due Tasks -->
 
-  @if (true) {
-    <div class="mt-4">
-      <h3 class="font-semibold text-h3 mb-3">Overdue</h3>
+  @if (this.tasks.length !== 0) {
+    <div>
+      @if (overdue().length !== 0) {
+        <div class="mt-4">
+          <h3 class="font-semibold text-h3 mb-3">Overdue</h3>
 
-      <div class="today-tasks-container border border-line shadow rounded-xl overflow-hidden">
-        <app-task-row
-          [taskCategory]="'work'"
-          [taskDescription]="'hello world'"
-          [taskPriority]="'High'"
-          [taskDeadline]="'12 Dec 2026'"
-          [isTop3]="true"
-        />
-      </div>
-    </div>
-  }
+          <div
+            class="overdue-tasks-container border border-overdue-checkbox rounded-xl overflow-hidden"
+          >
+            @for (task of overdue(); track $index) {
+              <app-task-row
+                [taskTitle]="task.taskTitle"
+                [taskCategory]="task.taskCategory"
+                [taskPriority]="task.taskPriority"
+                [taskDeadline]="task.taskDeadLine"
+                [isOverdueTask]="true"
+                [isLast]="$last"
+              />
+            }
+          </div>
+        </div>
+      }
 
-  <!-- Today Tasks -->
+      <!-- Today Tasks -->
 
-  <div class="mt-4">
-    <h3 class="font-semibold text-h3 mb-3">Today</h3>
+      @if (today().length !== 0) {
+        <div class="mt-4">
+          <h3 class="font-semibold text-h3 mb-3">Today</h3>
 
-    <div class="today-tasks-container border border-line shadow rounded-xl overflow-hidden">
-      <app-task-row
-        [taskCategory]="'work'"
-        [taskDescription]="'hello world'"
-        [taskPriority]="'High'"
-        [taskDeadline]="'12 Dec 2026'"
-        [isTop3]="true"
-      />
-    </div>
-  </div>
+          <div class="today-tasks-container border border-line rounded-xl overflow-hidden">
+            @for (task of today(); track $index) {
+              <app-task-row
+                [taskTitle]="task.taskTitle"
+                [taskCategory]="task.taskCategory"
+                [taskPriority]="task.taskPriority"
+                [taskDeadline]="task.taskDeadLine"
+                [isLast]="$last"
+              />
+            } @empty {
+              <p class="text-2xl text-center bg-surface py-2">No Tasks Today</p>
+            }
+          </div>
+        </div>
+      }
+      <!-- Upcoming Tasks -->
 
-  <!-- Upcoming Tasks -->
+      @if (upcoming().length !== 0) {
+        <div class="mt-6">
+          <h3 class="font-semibold text-h3 mb-3">Upcoming</h3>
 
-  <div class="mt-6">
-    <h3 class="font-semibold text-h3 mb-3">Upcoming</h3>
-
-    <div class="today-tasks-container border border-line shadow rounded-xl overflow-hidden">
-      @for (item of [1, 2, 3, 4]; track $index) {
-        <app-task-row
-          [taskCategory]="'work'"
-          [taskDescription]="'hello world'"
-          [taskPriority]="'High'"
-          [taskDeadline]="'12 Dec 2026'"
-          [isTop3]="true"
-        />
-      } @empty {
-        <p class="text-5xl">Not Tasks Yet</p>
+          <div class="today-tasks-container border border-line rounded-xl overflow-hidden">
+            @for (task of upcoming(); track $index) {
+              <app-task-row
+                [taskTitle]="task.taskTitle"
+                [taskCategory]="task.taskCategory"
+                [taskPriority]="task.taskPriority"
+                [taskDeadline]="task.taskDeadLine"
+                [isOverdueTask]="task.isOverdue"
+                [isTop3]="task.isTop3"
+                [isCompeleted]="false"
+                [isLast]="$last"
+              />
+            }
+          </div>
+        </div>
       }
     </div>
-  </div>
+  } @else {
+    <app-not-tasks></app-not-tasks>
+  }
 </section>

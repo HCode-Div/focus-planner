@@ -1,0 +1,15 @@
+<div
+  class="bg-surface mt-10 p-10 md:w-[70%] lg:w-[40%] mx-auto border border-line rounded-xl shadow"
+>
+  <div class="w-[90%] mx-auto rounded-xl">
+    <img src="./task_img.webp" alt="empty task imgae" class="w-full rounded-xl" />
+  </div>
+  <div class="flex justify-center items-center flex-col gap-1 mt-4">
+    <h3 class="text-h2">No tasks yet</h3>
+    <p class="text-center text-muted">
+      Start with a clean slate. Add up to three priorities to anchor your focus for today.
+    </p>
+
+    <app-button class="mt-2" [buttonLabel]="'Add your first task'" [buttonIcon]="icons.Plus" />
+  </div>
+</div>
